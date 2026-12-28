@@ -103,6 +103,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             --gap: clamp(1rem, 1.8vw, 1.5rem);
             --glass-bg: rgba(17, 21, 37, 0.72);
             --glass-border: rgba(151, 163, 255, 0.17);
+            /* set from JS to the sticky nav's real height + its gap, so anchor jumps clear the bar */
+            --nav-offset: 96px;
             --hover-border: rgba(100, 173, 255, 0.7);
             --text-primary: #f2f5ff;
             --text-secondary: #a9b2c9;
@@ -188,6 +190,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         }
         .skip-link:focus { top: 12px; }
 
+        [id] { scroll-margin-top: var(--nav-offset); }
+
         :focus-visible {
             outline: 2px solid var(--secondary-glow-color);
             outline-offset: 2px;
@@ -226,14 +230,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             justify-content: space-between;
             gap: 1rem;
             padding: 0.75rem 1rem;
-            background: rgba(13, 15, 27, 0.75);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--glass-border);
+            background-color: rgba(13, 15, 27, 0.36);
+            background-image: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,0) 60%);
+            backdrop-filter: blur(26px) saturate(180%);
+            -webkit-backdrop-filter: blur(26px) saturate(180%);
+            border: 1px solid rgba(151,163,255,.3);
             border-radius: 18px;
-            box-shadow: 0 14px 40px rgba(0,0,0,.18);
+            box-shadow: 0 18px 48px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(255,255,255,.05);
+        }
+        /* a faint tint of the site's own gradient, so the pill reads as glass even over flat dark */
+        .site-nav::before {
+            content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+            background: linear-gradient(115deg, rgba(139,92,246,.18), rgba(34,211,238,.10) 52%, rgba(139,92,246,0) 78%);
         }
         @media (min-width: 640px) { .site-nav { width: min(calc(80rem - 3rem), calc(100% - 3rem)); } }
+        .site-nav > * { position: relative; z-index: 1; }
         .site-nav .brand { font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; font-weight: 700; }
         .nav-links { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
         .nav-link {
@@ -572,9 +583,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
            so it keeps its colour and border without the per-frame compositing. */
         @media (max-width: 639px) {
             .site-nav {
-                background: rgba(13,15,27,1);
+                background-color: rgba(13,15,27,1);
+                background-image: none;
                 backdrop-filter: none; -webkit-backdrop-filter: none;
+                box-shadow: 0 14px 40px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.10);
             }
+            .site-nav::before { display: none; }
             .hero-content::before {
                 filter: none;
                 background: radial-gradient(circle closest-side, rgba(139,92,246,.18), rgba(139,92,246,0) 72%);
@@ -582,10 +596,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         }
 
         /* Motion: section reveals, transform and opacity only */
-        html.js .reveal { opacity: 0; transform: translateY(14px); }
+        html.js .reveal { opacity: 0; transform: translateY(38px); }
         html.js .reveal.in {
             opacity: 1; transform: none;
-            transition: opacity .55s cubic-bezier(.22,.61,.36,1), transform .55s cubic-bezier(.22,.61,.36,1);
+            transition: opacity .8s cubic-bezier(.16,.84,.34,1), transform .8s cubic-bezier(.16,.84,.34,1);
         }
         @media (prefers-reduced-motion: reduce) {
             html.js .reveal { opacity: 1 !important; transform: none !important; }
@@ -1090,6 +1104,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 });
             }
 
+            // Anchor jumps must clear the sticky bar: measure it, then feed --nav-offset
+            (function navOffset() {
+                var nav = document.querySelector('.site-nav');
+                if (!nav) return;
+                function set() {
+                    var top = parseFloat(getComputedStyle(nav).top) || 0;
+                    document.documentElement.style.setProperty('--nav-offset', Math.round(nav.offsetHeight + top + 20) + 'px');
+                }
+                set();
+                window.addEventListener('resize', set, { passive: true });
+                window.addEventListener('load', set);
+                if (window.ResizeObserver) { new ResizeObserver(set).observe(nav); }
+                if (document.fonts && document.fonts.ready) document.fonts.ready.then(set).catch(function () {});
+            })();
+
             // Active nav link highlighting on scroll (throttled with rAF)
             document.addEventListener('DOMContentLoaded', function () {
                 var sections = document.querySelectorAll('section[id], div[id]');
@@ -1127,7 +1156,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     entries.forEach(function (en) {
                         if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
                     });
-                }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+                }, { rootMargin: '0px 0px -18% 0px', threshold: 0.18 });
                 revs.forEach(function (el) { io.observe(el); });
             } else {
                 revs.forEach(function (el) { el.classList.add('in'); });
