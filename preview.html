@@ -649,7 +649,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         }
         @media (max-width: 520px) {
             .site-nav { width: calc(100% - 12px); padding-inline: 11px; }
-            .site-nav .nav-link { font-size: 10px; letter-spacing: 0; }
+            /* six links no longer fit one phone row, so the bar wraps on purpose and the
+               page top follows its real height (--nav-offset), never covering content */
+            .site-nav .nav-links { gap: .45rem; row-gap: .35rem; }
+            .site-nav .nav-link { font-size: 10px; letter-spacing: 0; white-space: nowrap; }
+            .site-nav .lang-btn { font-size: 11px; padding: 3px 7px; }
             .hero-section { padding-inline: 10px; }
             .hero-content { border-radius: 22px; }
             .hero-title { font-size: 2.35rem; }
@@ -677,6 +681,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a href="#" class="brand text-gradient">M7x</a>
         <div class="nav-links">
             <a href="#projects" class="nav-link"><span data-ar>المشاريع</span><span data-en>Projects</span></a>
+            <a href="works.html" class="nav-link"><span data-ar>الأعمال</span><span data-en>Work</span></a>
             <a href="#about" class="nav-link"><span data-ar>عني</span><span data-en>About</span></a>
             <a href="#experience" class="nav-link"><span data-ar>خبراتي</span><span data-en>Experience</span></a>
             <a href="#services" class="nav-link nav-services-link"><span data-ar>خدماتي</span><span data-en>Services</span></a>
