@@ -338,6 +338,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         .orbit-one { width: 360px; height: 190px; }
         .orbit-two { width: 260px; height: 380px; border-color: rgba(196,181,253,.16); transform: rotate(35deg); }
         .code-window {
+            /* code is always left-to-right, even on the Arabic page: the braces, the
+               indentation and the line numbers must read the same in both languages */
+            direction: ltr; unicode-bidi: isolate; text-align: left;
             width: min(100%, 400px); position: relative; z-index: 2; overflow: hidden;
             border: 1px solid rgba(151,163,255,.24); border-radius: 16px; background: rgba(8,11,22,.88);
             box-shadow: 0 25px 60px rgba(0,0,0,.35); transform: rotate(2deg);
@@ -716,7 +719,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="hero-visual" aria-hidden="true">
                 <div class="hero-orbit orbit-one"></div>
                 <div class="hero-orbit orbit-two"></div>
-                <div class="code-window">
+                <div class="code-window" dir="ltr">
                     <div class="window-bar"><span></span><span></span><span></span><b>m7x/build.ts</b></div>
                     <div class="code-lines">
                         <p><i>01</i><em>const</em> product = <strong>await</strong> build({</p>
