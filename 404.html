@@ -283,6 +283,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         .orbit-one { width: 360px; height: 190px; }
         .orbit-two { width: 260px; height: 380px; border-color: rgba(196,181,253,.16); transform: rotate(35deg); }
         .code-window {
+            /* code is always left-to-right, even on the Arabic page: the braces, the
+               indentation and the line numbers must read the same in both languages */
+            direction: ltr; unicode-bidi: isolate; text-align: left;
             width: min(100%, 400px); position: relative; z-index: 2; overflow: hidden;
             border: 1px solid rgba(151,163,255,.24); border-radius: 16px; background: rgba(8,11,22,.88);
             box-shadow: 0 25px 60px rgba(0,0,0,.35); transform: rotate(2deg);
@@ -699,7 +702,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 <a href="/#about"><span data-ar>عني</span><span data-en>About</span></a>
                 <a href="/#services"><span data-ar>الخدمات</span><span data-en>Services</span></a>
                 <a href="/#contact"><span data-ar>تواصل</span><span data-en>Contact</span></a>
-                <a href="/sitemap.xml">sitemap</a>
             </div>
         </section>
     </main>
@@ -765,5 +767,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             }
         })();
     </script>
+
 </body>
 </html>
