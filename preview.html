@@ -692,12 +692,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             .hero-content { border-radius: 22px; }
             .hero-title { font-size: 2.35rem; }
             .hero-description { font-size: 13px; }
-            .hero-visual { min-height: 250px; transform: scale(.94); }
+            /* the chips stack above and below the panel on phones instead of sitting on
+               top of it, so they stay visible and float there too */
+            .hero-visual { min-height: 400px; transform: scale(.94); }
             .orbit-one { width: 290px; }
             .orbit-two { height: 300px; }
-            /* on phones the two chips land on top of the code window and cut its last line;
-               the same numbers are in the profile card right below, so they go */
-            .floating-stat { display: none; }
+            .floating-stat { font-size: 9px; padding: 8px 11px; gap: 7px; }
+            .floating-stat strong { font-size: 18px; }
+            .stat-top { top: 4px; inset-inline-end: 3%; }
+            .stat-bottom { bottom: 4px; inset-inline-start: 3%; }
         }
     </style>
 </head>

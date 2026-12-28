@@ -303,6 +303,37 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         .code-lines mark { color: #86efac; background: transparent; }
         .code-result { margin-top: 8px !important; color: #86efac; }
         .code-result .material-symbols-outlined { vertical-align: middle; font-size: 15px; margin-inline-end: 5px; }
+        /* ---- hero motion: the panel and its badges drift on a very slow loop.
+           data-live is set by script only, so with JS off (or reduced motion) the block
+           stays exactly the static markup. Every line keeps its own height while it is
+           empty, so the window never changes size and nothing below it moves. ---- */
+        .code-lines p { min-height: 25.2px; }
+        .hero-visual[data-live="1"] .code-window,
+        .hero-visual[data-live="1"] .floating-stat { will-change: transform; }
+        .hero-visual[data-live="1"] .code-window { animation: drift-panel 19s ease-in-out infinite; }
+        .hero-visual[data-live="1"] .stat-top { animation: drift-a 23s ease-in-out infinite; }
+        .hero-visual[data-live="1"] .stat-bottom { animation: drift-b 27s ease-in-out infinite; }
+        @keyframes drift-panel {
+            0%, 100% { transform: rotate(2deg) translate3d(var(--mx, 0px), calc(var(--my, 0px) - 3px), 0); }
+            50%      { transform: rotate(2deg) translate3d(var(--mx, 0px), calc(var(--my, 0px) + 4px), 0); }
+        }
+        @keyframes drift-a {
+            0%, 100% { transform: translate3d(calc(var(--mx, 0px) * .6), calc(var(--my, 0px) * .6 - 5px), 0); }
+            50%      { transform: translate3d(calc(var(--mx, 0px) * .6), calc(var(--my, 0px) * .6 + 3px), 0); }
+        }
+        @keyframes drift-b {
+            0%, 100% { transform: translate3d(calc(var(--mx, 0px) * -.5), calc(var(--my, 0px) * -.5 + 4px), 0); }
+            50%      { transform: translate3d(calc(var(--mx, 0px) * -.5), calc(var(--my, 0px) * -.5 - 5px), 0); }
+        }
+        .code-caret {
+            display: inline-block; width: 7px; height: 13px; vertical-align: -2px; margin-inline-start: 2px;
+            background: #67e8f9; animation: caret-blink 1s steps(1) infinite;
+        }
+        @keyframes caret-blink { 0%, 49% { opacity: 1 } 50%, 100% { opacity: 0 } }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-visual[data-live="1"] .code-window { animation: none; transform: rotate(2deg); }
+            .hero-visual[data-live="1"] .floating-stat { animation: none; transform: none; }
+        }
         .floating-stat {
             position: absolute; z-index: 3; display: flex; align-items: center; gap: 9px; padding: 10px 13px;
             border: 1px solid rgba(151,163,255,.22); border-radius: 12px; background: rgba(18,23,41,.88);
@@ -606,12 +637,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             .hero-content { border-radius: 22px; }
             .hero-title { font-size: 2.35rem; }
             .hero-description { font-size: 13px; }
-            .hero-visual { min-height: 250px; transform: scale(.94); }
+            /* the chips stack above and below the panel on phones instead of sitting on
+               top of it, so they stay visible and float there too */
+            .hero-visual { min-height: 400px; transform: scale(.94); }
             .orbit-one { width: 290px; }
             .orbit-two { height: 300px; }
-            /* on phones the two chips land on top of the code window and cut its last line;
-               the same numbers are in the profile card right below, so they go */
-            .floating-stat { display: none; }
+            .floating-stat { font-size: 9px; padding: 8px 11px; gap: 7px; }
+            .floating-stat strong { font-size: 18px; }
+            .stat-top { top: 4px; inset-inline-end: 3%; }
+            .stat-bottom { bottom: 4px; inset-inline-start: 3%; }
         }
     </style>
     <style>
