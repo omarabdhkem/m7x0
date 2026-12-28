@@ -103,6 +103,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             --gap: clamp(1rem, 1.8vw, 1.5rem);
             --glass-bg: rgba(17, 21, 37, 0.72);
             --glass-border: rgba(151, 163, 255, 0.17);
+            /* One glass recipe shared by the nav, the sections and the panels inside them */
+            --glass-fill: rgba(13, 15, 27, 0.5);
+            --glass-fill-phone: rgba(13, 15, 27, 0.8);
+            --glass-fill-inner: rgba(255, 255, 255, 0.055);
+            --glass-fill-inner-phone: rgba(255, 255, 255, 0.05);
+            --glass-blur: 26px;
+            --glass-saturate: 180%;
+            --glass-edge: rgba(151, 163, 255, 0.28);
+            --glass-edge-inner: rgba(151, 163, 255, 0.2);
+            --glass-sheen: linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,0) 44%);
+            --glass-tint: linear-gradient(115deg, rgba(139,92,246,.11), rgba(34,211,238,.07) 55%, rgba(139,92,246,0) 86%);
+            --glass-lift: inset 0 1px 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(255,255,255,.04);
             /* set from JS to the sticky nav's real height + its gap, so anchor jumps clear the bar */
             --nav-offset: 96px;
             --hover-border: rgba(100, 173, 255, 0.7);
@@ -230,11 +242,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             justify-content: space-between;
             gap: 1rem;
             padding: 0.75rem 1rem;
-            background-color: rgba(13, 15, 27, 0.36);
-            background-image: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,0) 60%);
-            backdrop-filter: blur(26px) saturate(180%);
-            -webkit-backdrop-filter: blur(26px) saturate(180%);
-            border: 1px solid rgba(151,163,255,.3);
+            background-color: var(--glass-fill);
+            background-image: var(--glass-sheen);
+            backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+            -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+            border: 1px solid var(--glass-edge);
             border-radius: 18px;
             box-shadow: 0 18px 48px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(255,255,255,.05);
         }
@@ -281,9 +293,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         .hero-content {
             min-height: 460px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr);
             align-items: center; gap: 30px; padding: clamp(28px, 5vw, 70px);
-            border: 1px solid rgba(151,163,255,.2); border-radius: 22px;
-            background: linear-gradient(145deg, rgba(17,22,40,.82), rgba(11,15,28,.74));
-            box-shadow: 0 24px 80px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.04);
+            border: 1px solid var(--glass-edge); border-radius: 22px;
+            background-color: var(--glass-fill);
+            background-image: var(--glass-sheen), var(--glass-tint);
+            backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+            -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+            box-shadow: 0 24px 80px rgba(0,0,0,.3), var(--glass-lift);
             overflow: hidden; position: relative;
         }
         .hero-content::before {
@@ -361,9 +376,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
         .card {
             position: relative; overflow: hidden; border-radius: 22px;
-            background: linear-gradient(145deg, rgba(17,22,40,.82), rgba(11,15,28,.74));
-            border: 1px solid rgba(151,163,255,.15);
-            box-shadow: 0 15px 45px rgba(0,0,0,.14);
+            background-color: var(--glass-fill);
+            background-image: var(--glass-sheen), var(--glass-tint);
+            backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+            -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+            border: 1px solid var(--glass-edge);
+            box-shadow: 0 15px 45px rgba(0,0,0,.26), var(--glass-lift);
             transition: border-color .3s ease, box-shadow .3s ease;
             padding: var(--pad);
         }
@@ -527,8 +545,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             .project-list { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; }
         }
         .project-item {
-            display: flex; flex-direction: column; padding: 1.1rem; border-radius: 15px; border: 1px solid rgba(151,163,255,.14);
-            background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
+            display: flex; flex-direction: column; padding: 1.1rem; border-radius: 15px; border: 1px solid var(--glass-edge-inner);
+            background-color: var(--glass-fill-inner);
+            background-image: var(--glass-sheen);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.07);
             transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
         }
         .project-item:hover, .project-item:focus-within {
@@ -561,8 +581,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         .tech-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: .75rem; padding-top: .25rem; }
         .tech-item {
             display: flex; flex-direction: column; align-items: center; justify-content: center; padding: .75rem;
-            border-radius: 13px; aspect-ratio: 1/1; border: 1px solid rgba(151,163,255,.13);
-            background: rgba(255,255,255,.03); transition: transform .25s ease, border-color .25s ease, background .25s ease;
+            border-radius: 13px; aspect-ratio: 1/1; border: 1px solid var(--glass-edge-inner);
+            background-color: var(--glass-fill-inner); background-image: var(--glass-sheen);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+            transition: transform .25s ease, border-color .25s ease, background .25s ease;
         }
         .tech-item:hover { transform: translateY(-4px); border-color: rgba(103,232,249,.48); background: rgba(103,232,249,.07); }
         .tech-item img { width: 2.5rem; height: 2.5rem; margin-bottom: .5rem; opacity: .8; filter: saturate(.82); }
@@ -573,7 +595,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         @media (min-width: 640px) { .strength-grid { grid-template-columns: repeat(3, 1fr); } }
         .strength-item {
             display: flex; align-items: center; gap: .5rem; padding: .75rem; border-radius: .5rem;
-            background: rgba(255,255,255,.025); border: 1px solid rgba(151,163,255,.14);
+            background-color: var(--glass-fill-inner); background-image: var(--glass-sheen);
+            border: 1px solid var(--glass-edge-inner); box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
         }
         .strength-item .material-symbols-outlined { color: var(--secondary-glow-color); font-size: 1.125rem; }
         .strength-item p { font-size: .875rem; color: var(--text-secondary); }
@@ -584,11 +607,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         @media (max-width: 639px) {
             .site-nav {
                 background-color: rgba(13,15,27,1);
-                background-image: none;
+                background-image: var(--glass-sheen);
                 backdrop-filter: none; -webkit-backdrop-filter: none;
                 box-shadow: 0 14px 40px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.10);
             }
             .site-nav::before { display: none; }
+            .card, .hero-content {
+                background-color: var(--glass-fill-phone);
+                background-image: var(--glass-sheen);
+                backdrop-filter: none; -webkit-backdrop-filter: none;
+                box-shadow: 0 15px 40px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.10);
+            }
+            .project-item, .tech-item, .strength-item {
+                background-color: var(--glass-fill-inner-phone);
+                background-image: var(--glass-sheen);
+            }
             .hero-content::before {
                 filter: none;
                 background: radial-gradient(circle closest-side, rgba(139,92,246,.18), rgba(139,92,246,0) 72%);
