@@ -174,13 +174,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             color: var(--text-primary);
             font-family: 'Roboto', sans-serif;
             background-image:
-                linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px),
+                radial-gradient(circle, rgba(255,255,255,.04) 1px, rgba(255,255,255,0) 1.35px),
                 radial-gradient(circle at 75% 0%, rgba(56,189,248,.16), transparent 28rem),
                 radial-gradient(circle at 0% 40%, rgba(139,92,246,.14), transparent 30rem);
-            background-size: 42px 42px, 42px 42px, auto, auto;
+            background-size: 22px 22px, auto, auto;
             background-attachment: fixed;
-            background-repeat: no-repeat;
+            background-repeat: repeat, no-repeat, no-repeat;
             overflow-x: hidden;
             padding-top: max(5rem, calc(var(--nav-offset) + .25rem));
         }
