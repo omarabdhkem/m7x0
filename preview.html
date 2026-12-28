@@ -99,6 +99,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <style>
         :root {
             --bg-color: #090b14;
+            --pad: clamp(1.25rem, 2.2vw, 2rem);
+            --gap: clamp(1rem, 1.8vw, 1.5rem);
             --glass-bg: rgba(17, 21, 37, 0.72);
             --glass-border: rgba(151, 163, 255, 0.17);
             --hover-border: rgba(100, 173, 255, 0.7);
@@ -213,7 +215,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
         /* Nav */
         .site-nav {
-            width: min(1180px, calc(100% - 24px));
+            width: calc(100% - 24px);
             margin-inline: auto;
             position: fixed;
             top: 12px;
@@ -231,6 +233,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             border-radius: 18px;
             box-shadow: 0 14px 40px rgba(0,0,0,.18);
         }
+        @media (min-width: 640px) { .site-nav { width: min(calc(80rem - 3rem), calc(100% - 3rem)); } }
         .site-nav .brand { font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; font-weight: 700; }
         .nav-links { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
         .nav-link {
@@ -263,8 +266,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         html[lang="ar"] body, html[lang="ar"] .font-space { font-family: 'Cairo', sans-serif; }
 
         /* Hero */
-        .hero-section { padding-inline: 0.75rem; margin-top: 1.5rem; margin-bottom: 1.875rem; }
-        @media (min-width: 640px) { .hero-section { padding-inline: 1.5rem; } }
+        .hero-section { margin-top: 1.25rem; margin-bottom: calc(var(--gap) * 1.25); }
         .hero-content {
             min-height: 460px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr);
             align-items: center; gap: 30px; padding: clamp(28px, 5vw, 70px);
@@ -340,10 +342,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         .stat-bottom { bottom: 22px; inset-inline-start: 0; }
 
         /* Shared section chrome */
-        main { display: grid; grid-template-columns: 1fr; gap: 1.25rem; align-items: start; }
-        @media (min-width: 1024px) { main { grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: 2rem; } }
-        .stack { display: flex; flex-direction: column; gap: 1.25rem; }
-        @media (min-width: 640px) { .stack { gap: 2rem; } }
+        main { display: grid; grid-template-columns: 1fr; gap: var(--gap); align-items: start; }
+        @media (min-width: 1024px) { main { grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: var(--gap); } }
+        .stack { display: flex; flex-direction: column; gap: var(--gap); }
         aside.sidebar { position: static; }
         @media (min-width: 1024px) { aside.sidebar { position: sticky; top: 6rem; align-self: start; } }
 
@@ -353,11 +354,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             border: 1px solid rgba(151,163,255,.15);
             box-shadow: 0 15px 45px rgba(0,0,0,.14);
             transition: border-color .3s ease, box-shadow .3s ease;
-            padding: 1.25rem;
+            padding: var(--pad);
         }
-        @media (min-width: 640px) { .card { padding: 1.5rem; } }
-        .card.card-lg { padding: 1.25rem; }
-        @media (min-width: 640px) { .card.card-lg { padding: 2rem; } }
         .card:hover { border-color: rgba(103,232,249,.42); box-shadow: 0 18px 50px rgba(0,0,0,.2); }
         .card::before {
             content: ''; position: absolute; inset-inline-start: 0; top: 0; width: 100%; height: 2px;
@@ -367,7 +365,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
         .section-title {
             display: flex; align-items: center; gap: 11px; color: #f4f7ff; letter-spacing: -.01em;
-            font-family: 'Space Grotesk', 'Cairo', sans-serif; font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem;
+            font-family: 'Space Grotesk', 'Cairo', sans-serif; font-size: 1.25rem; font-weight: 700; margin-bottom: 1.25rem;
         }
         @media (min-width: 640px) { .section-title { font-size: 1.5rem; } }
         .section-title::before {
@@ -462,10 +460,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         .copy-btn .material-symbols-outlined { color: var(--text-secondary); font-size: 1rem; }
 
         /* Services */
-        .service-grid { display: grid; grid-template-columns: 1fr; gap: .75rem; }
+        .service-grid { display: grid; grid-template-columns: 1fr; gap: .75rem; grid-auto-rows: 1fr; }
         @media (min-width: 640px) { .service-grid { grid-template-columns: 1fr 1fr; } }
         .service-card {
-            min-height: 148px; display: flex; flex-direction: column; padding: 1rem; border-radius: 15px;
+            display: flex; flex-direction: column; padding: 1.1rem; border-radius: 15px;
             border: 1px solid rgba(151,163,255,.14);
             background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
             transition: transform .25s ease, border-color .25s ease, background .25s ease;
@@ -513,9 +511,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         .timeline-item p.desc { font-size: .875rem; color: #8f9bb7; margin-top: .5rem; line-height: 1.85; }
 
         /* Projects */
-        .project-list { display: flex; flex-direction: column; gap: .75rem; padding-top: 0.5rem; }
+        .project-list { display: flex; flex-direction: column; gap: .75rem; padding-top: 0.25rem; }
+        @media (min-width: 900px) {
+            .project-list { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; }
+        }
         .project-item {
-            min-height: 130px; padding: 1rem; border-radius: 15px; border: 1px solid rgba(151,163,255,.14);
+            display: flex; flex-direction: column; padding: 1.1rem; border-radius: 15px; border: 1px solid rgba(151,163,255,.14);
             background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
             transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
         }
@@ -526,7 +527,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         .project-item h3 { color: #f2f5ff; font-size: 1.125rem; font-weight: 600; font-family: 'Space Grotesk', sans-serif; }
         .project-item p { color: #8f9bb7; line-height: 1.8; font-size: .875rem; margin-top: .25rem; }
         .project-badge {
-            display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+            display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
             font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px;
             background: rgba(56,189,248,.12); color: #38bdf8;
         }
@@ -541,14 +542,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         .project-link {
             display: inline-flex; align-items: center; gap: .35rem; margin-top: .55rem;
             font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .7rem;
-            color: #67e8f9; word-break: break-all;
+            color: #67e8f9; word-break: break-all; margin-top: auto; padding-top: .75rem;
         }
         .project-link:hover { color: #c4b5fd; }
 
         /* Tech grid */
-        .tech-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; padding-top: 1rem; }
-        @media (min-width: 640px) { .tech-grid { grid-template-columns: repeat(4, 1fr); gap: 1rem; } }
-        @media (min-width: 1024px) { .tech-grid { grid-template-columns: repeat(5, 1fr); } }
+        .tech-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: .75rem; padding-top: .25rem; }
         .tech-item {
             display: flex; flex-direction: column; align-items: center; justify-content: center; padding: .75rem;
             border-radius: 13px; aspect-ratio: 1/1; border: 1px solid rgba(151,163,255,.13);
@@ -559,7 +558,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         .tech-item p { font-size: .75rem; color: var(--text-secondary); text-transform: uppercase; }
 
         /* Strengths */
-        .strength-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; padding-top: 1rem; }
+        .strength-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; padding-top: .25rem; grid-auto-rows: 1fr; }
         @media (min-width: 640px) { .strength-grid { grid-template-columns: repeat(3, 1fr); } }
         .strength-item {
             display: flex; align-items: center; gap: .5rem; padding: .75rem; border-radius: .5rem;
@@ -596,9 +595,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             .hero-visual { min-height: 250px; transform: scale(.94); }
             .orbit-one { width: 290px; }
             .orbit-two { height: 300px; }
-            .floating-stat { transform: scale(.87); }
-            .stat-top { inset-inline-end: -4%; }
-            .stat-bottom { inset-inline-start: -5%; }
+            /* on phones the two chips land on top of the code window and cut its last line;
+               the same numbers are in the profile card right below, so they go */
+            .floating-stat { display: none; }
         }
     </style>
 </head>
@@ -797,29 +796,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     </div>
                     <div class="project-item">
                         <h3>Maabar</h3>
-                        <p data-ar>محاكي AArch64 في وضع المستخدم فوق Barzek: يحمّل ملف ELF، يبني مساحة عناوين، وينفّذ عبر المحرك. المرحلة الأولى تُثبت الحدّ بين الاثنين.</p>
-                        <p data-en>User-mode AArch64 emulator on top of Barzek: loads an ELF, builds an address space and executes through the engine. Milestone 1 proves the seam.</p>
+                        <p data-ar>محاكي AArch64 في وضع المستخدم فوق Barzek: يحمّل ملف ELF، يبني مساحة عناوين، وينفّذ عبر المحرك. المرحلة الأولى فقط — لا syscalls ولا threads بعد.</p>
+                        <p data-en>User-mode AArch64 emulator on top of Barzek: loads an ELF, builds an address space, executes through the engine. Milestone 1 only — no syscalls or threads yet.</p>
                         <a class="project-link" href="https://github.com/omarabdhkem/Maabar" target="_blank" rel="noopener">github.com/omarabdhkem/Maabar</a>
                     </div>
                     <div class="project-item">
                         <h3>CarXpert</h3>
-                        <p data-ar>سوق سيارات مع مساعد ذكاء اصطناعي: بحث، مقارنة مواصفات، تسجيل تجار، ومتابعة صيانة. React وNode.js وPostgreSQL على AWS.</p>
-                        <p data-en>Car marketplace with an AI assistant: search, spec comparison, dealer registration and maintenance tracking. React, Node.js and PostgreSQL on AWS.</p>
+                        <p data-ar>سوق سيارات: بحث وفلاتر، قوائم سيارات، مفضلة، مقارنة، ورش صيانة، وتسجيل دخول. React وTypeScript وTailwind على Express وPostgreSQL وDrizzle.</p>
+                        <p data-en>Car marketplace: search and filters, listings, favourites, comparisons, maintenance shops and user accounts. React, TypeScript and Tailwind on Express, PostgreSQL and Drizzle.</p>
                         <a class="project-link" href="https://github.com/omarabdhkem/CarXpert" target="_blank" rel="noopener">github.com/omarabdhkem/CarXpert</a>
                     </div>
                     <div class="project-item">
                         <h3>FlashCardAI</h3>
-                        <p data-ar>بطاقات تعليمية تُولَّد بالذكاء الاصطناعي عبر Google GenAI، على React/Vite وExpress وDrizzle.</p>
-                        <p data-en>AI-generated flashcards with Google GenAI, on React/Vite, Express and Drizzle.</p>
+                        <p data-ar>بطاقات تعليمية تُولَّد من ملف PDF أو صورة عبر Gemini، مع محادثة داخل التطبيق. React وExpress وDrizzle على SQLite.</p>
+                        <p data-en>Flashcards generated from a PDF or an image with Gemini, plus an in-app chat. React, Express and Drizzle on SQLite.</p>
                         <a class="project-link" href="https://github.com/omarabdhkem/FlashCardAI" target="_blank" rel="noopener">github.com/omarabdhkem/FlashCardAI</a>
                     </div>
                     <div class="project-item">
                         <div class="project-badge">
-                            <span data-ar>تصميم</span><span data-en>In Design</span>
+                            <span data-ar>توثيق فقط</span><span data-en>Docs only</span>
                         </div>
                         <h3>Kzle</h3>
-                        <p data-ar>مساحة تعلّم مدعومة بالذكاء الاصطناعي. 57 مستند تصميم ومعمارية، والتطبيق لم يُبنَ بعد.</p>
-                        <p data-en>AI learning workspace. 57 design and architecture documents; the app is not built yet.</p>
+                        <p data-ar>مساحة تعلّم مدعومة بالذكاء الاصطناعي — توثيق فقط لحد الآن: 57 مستند تصميم ومعمارية، ولا يوجد تطبيق بعد.</p>
+                        <p data-en>AI learning workspace — documentation only so far: 57 design and architecture documents, no app yet.</p>
                         <a class="project-link" href="https://github.com/omarabdhkem/kzle-docs" target="_blank" rel="noopener">github.com/omarabdhkem/kzle-docs</a>
                     </div>
                     <div class="project-item">
