@@ -594,7 +594,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         }
         @media (max-width: 520px) {
             .site-nav { width: calc(100% - 12px); padding-inline: 11px; }
-            .site-nav .nav-link { font-size: 10px; letter-spacing: 0; }
+            /* six links no longer fit one phone row, so the bar wraps on purpose and the
+               page top follows its real height (--nav-offset), never covering content */
+            .site-nav .nav-links { gap: .45rem; row-gap: .35rem; }
+            .site-nav .nav-link { font-size: 10px; letter-spacing: 0; white-space: nowrap; }
+            .site-nav .lang-btn { font-size: 11px; padding: 3px 7px; }
             .hero-section { padding-inline: 10px; }
             .hero-content { border-radius: 22px; }
             .hero-title { font-size: 2.35rem; }
@@ -637,6 +641,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         .works-empty .mark svg { width: 19px; height: 19px; }
         .works-empty p { color: var(--text-secondary); font-size: .9rem; line-height: 1.8; max-width: 44ch; }
         .works-empty small { color: #74819e; font-size: .75rem; }
+        .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: .3rem 1rem; margin-top: .45rem; }
+        .footer-links a { color: #74819e; font-size: .74rem; letter-spacing: .06em; transition: color .2s ease; }
+        .footer-links a:hover { color: var(--text-primary); }
 
         /* 404 */
         .error-card { text-align: center; padding: clamp(34px, 7vw, 64px) var(--pad); }
@@ -664,6 +671,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <a href="index.html" class="brand text-gradient">M7x</a>
         <div class="nav-links">
             <a href="index.html#projects" class="nav-link"><span data-ar>المشاريع</span><span data-en>Projects</span></a>
+            <a href="works.html" class="nav-link active" aria-current="page"><span data-ar>الأعمال</span><span data-en>Work</span></a>
             <a href="index.html#about" class="nav-link"><span data-ar>عني</span><span data-en>About</span></a>
             <a href="index.html#experience" class="nav-link"><span data-ar>خبراتي</span><span data-en>Experience</span></a>
             <a href="index.html#services" class="nav-link nav-services-link"><span data-ar>خدماتي</span><span data-en>Services</span></a>
@@ -709,7 +717,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <span data-en>© 2026 Omar Abd Al-Hakim (M7x). All rights reserved.</span>
         </p>
         <p class="footer-co">Encentury</p>
-    </footer>
+    <p class="footer-links"><a href="index.html"><span data-ar>الرئيسية</span><span data-en>Home</span></a><a href="sitemap.xml">sitemap</a><a href="404.html">404</a></p></footer>
 
     <script>
         (function () {
