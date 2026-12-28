@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="utf-8" />
+    <script>document.documentElement.classList.add('js');</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>معاينة — Omar Abd Al-Hakim | Full Stack Developer &amp; AI Agents</title>
     <link rel="canonical" href="https://m7x.online/preview.html">
@@ -39,7 +40,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <meta property="og:url" content="https://m7x.online/preview.html">
     <meta property="og:title" content="Omar Abd Al-Hakim | Full Stack Developer & AI Agents">
     <meta property="og:description"
-        content="Full Stack Developer with 3+ years of experience building SaaS and AI-powered platforms using React.js, Node.js, TypeScript, and PostgreSQL.">
+        content="Full Stack Developer with 4+ years of experience building SaaS and AI-powered platforms using React.js, Node.js, TypeScript, and PostgreSQL.">
     <meta property="og:image"
         content="https://res.cloudinary.com/ddc3tyoob/image/upload/Picsart_25-06-08_16-52-17-007_hgzwts.jpg">
     <meta property="og:locale" content="ar_EG">
@@ -49,7 +50,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Omar Abd Al-Hakim | Full Stack Developer & AI Agents">
     <meta name="twitter:description"
-        content="Full Stack Developer with 3+ years of experience in React.js, Node.js, TypeScript, and PostgreSQL.">
+        content="Full Stack Developer with 4+ years of experience in React.js, Node.js, TypeScript, and PostgreSQL.">
     <meta name="twitter:image"
         content="https://res.cloudinary.com/ddc3tyoob/image/upload/Picsart_25-06-08_16-52-17-007_hgzwts.jpg">
 
@@ -353,8 +354,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             box-shadow: 0 15px 45px rgba(0,0,0,.14);
             transition: border-color .3s ease, box-shadow .3s ease;
             padding: 1.25rem;
-            opacity: 0; transform: translateY(20px);
-            animation: fadeIn 0.6s ease-out forwards;
         }
         @media (min-width: 640px) { .card { padding: 1.5rem; } }
         .card.card-lg { padding: 1.25rem; }
@@ -365,7 +364,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             background: linear-gradient(90deg, transparent, rgba(103,232,249,.72), rgba(196,181,253,.72), transparent);
             opacity: .8;
         }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
         .section-title {
             display: flex; align-items: center; gap: 11px; color: #f4f7ff; letter-spacing: -.01em;
@@ -519,9 +517,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         .project-item {
             min-height: 130px; padding: 1rem; border-radius: 15px; border: 1px solid rgba(151,163,255,.14);
             background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
-            transition: transform .25s ease, border-color .25s ease;
+            transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
         }
-        .project-item:hover { transform: translateY(-3px); border-color: rgba(103,232,249,.46); }
+        .project-item:hover, .project-item:focus-within {
+            transform: translateY(-3px); border-color: rgba(103,232,249,.46);
+            box-shadow: 0 14px 34px rgba(0,0,0,.22);
+        }
         .project-item h3 { color: #f2f5ff; font-size: 1.125rem; font-weight: 600; font-family: 'Space Grotesk', sans-serif; }
         .project-item p { color: #8f9bb7; line-height: 1.8; font-size: .875rem; margin-top: .25rem; }
         .project-badge {
@@ -566,6 +567,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         }
         .strength-item .material-symbols-outlined { color: var(--secondary-glow-color); font-size: 1.125rem; }
         .strength-item p { font-size: .875rem; color: var(--text-secondary); }
+
+        /* Motion: section reveals, transform and opacity only */
+        html.js .reveal { opacity: 0; transform: translateY(14px); }
+        html.js .reveal.in {
+            opacity: 1; transform: none;
+            transition: opacity .55s cubic-bezier(.22,.61,.36,1), transform .55s cubic-bezier(.22,.61,.36,1);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html.js .reveal { opacity: 1 !important; transform: none !important; }
+        }
 
         footer { text-align: center; padding: 1.5rem 1rem; margin-top: 2rem; color: #74819e; font-size: .8rem; border-top: 1px solid rgba(151,163,255,.15); }
 
@@ -650,7 +661,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         <p class="code-result"><i>06</i><svg class="material-symbols-outlined" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.4 2.4 2.4 4.8-5.2"/></svg>ready to ship</p>
                     </div>
                 </div>
-                <div class="floating-stat stat-top"><strong>3+</strong><span><span data-ar>سنوات خبرة</span><span data-en>years experience</span></span></div>
+                <div class="floating-stat stat-top"><strong>4+</strong><span><span data-ar>سنوات خبرة</span><span data-en>years experience</span></span></div>
                 <div class="floating-stat stat-bottom"><svg class="material-symbols-outlined" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.2h6.2L11 22l8.5-11.2h-6.2z"/></svg><span><b>Full Stack</b><small><span data-ar>من الفكرة للإطلاق</span><span data-en>From idea to launch</span></small></span></div>
             </div>
         </div>
@@ -658,7 +669,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <main id="main-content" class="container">
         <aside class="sidebar stack">
-            <div class="card profile-card">
+            <div class="card profile-card reveal">
                 <div class="profile-image-wrapper">
                     <img
                         src="https://res.cloudinary.com/ddc3tyoob/image/upload/w_320,q_auto,f_auto/Picsart_25-06-08_16-52-17-007_hgzwts.jpg"
@@ -672,7 +683,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
                 <div class="stat-grid">
                     <div class="stat-box">
-                        <p class="stat-num text-gradient">+3</p>
+                        <p class="stat-num text-gradient">+4</p>
                         <p class="stat-label"><span data-ar>سنوات خبرة</span><span data-en>Years Exp.</span></p>
                     </div>
                     <div class="stat-box">
@@ -700,7 +711,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </div>
             </div>
 
-            <div id="contact" class="card">
+            <div id="contact" class="card reveal">
                 <h2 class="section-title"><span data-ar>تواصل معي</span><span data-en>Get in Touch</span></h2>
                 <p class="form-note">
                     <span data-ar>أرسل تفاصيل بسيطة عن مشروعك، وسأعود إليك عبر البريد الإلكتروني.</span>
@@ -771,7 +782,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </aside>
 
         <div class="stack">
-            <section id="projects" class="card card-lg" aria-labelledby="projects-title">
+            <section id="projects" class="card card-lg reveal" aria-labelledby="projects-title">
                 <h2 id="projects-title" class="section-title"><span data-ar>أبرز المشاريع</span><span data-en>Featured Projects</span></h2>
                 <div class="project-list">
                     <div class="project-item featured">
@@ -823,21 +834,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </div>
             </section>
 
-            <section id="about" class="card card-lg" aria-labelledby="about-title">
+            <section id="about" class="card card-lg reveal" aria-labelledby="about-title">
                 <h2 id="about-title" class="section-title"><span data-ar>عني</span><span data-en>About Me</span></h2>
                 <p style="color:var(--text-secondary); line-height:1.85;" data-ar>
-                    عمر عبد الحكيم (M7x)، مطور Full Stack من القاهرة يعمل عن بُعد. 3+ سنوات في بناء منصات SaaS وتطبيقات مدعومة بالذكاء الاصطناعي بـ React وTypeScript وNode.js وPostgreSQL.
+                    عمر عبد الحكيم (M7x)، مطور Full Stack من القاهرة يعمل عن بُعد. 4+ سنوات في بناء منصات SaaS وتطبيقات مدعومة بالذكاء الاصطناعي بـ React وTypeScript وNode.js وPostgreSQL.
                     <br><br>
                     <em>"لا أتنبأ بالمستقبل... أنا من يبنيه."</em>
                 </p>
                 <p style="color:var(--text-secondary); line-height:1.85;" data-en>
-                    Omar Abd Al-Hakim (M7x), a Full Stack Developer in Cairo, working remotely. 3+ years building SaaS platforms and AI-powered apps with React, TypeScript, Node.js and PostgreSQL.
+                    Omar Abd Al-Hakim (M7x), a Full Stack Developer in Cairo, working remotely. 4+ years building SaaS platforms and AI-powered apps with React, TypeScript, Node.js and PostgreSQL.
                     <br><br>
                     <em>"I don't predict the future... I build it."</em>
                 </p>
             </section>
 
-            <section id="services" class="card card-lg" aria-labelledby="services-title">
+            <section id="services" class="card card-lg reveal" aria-labelledby="services-title">
                 <h2 id="services-title" class="section-title"><span data-ar>أقدر أساعدك في</span><span data-en>Services</span></h2>
                 <p style="font-size:.875rem; color:var(--text-secondary); line-height:1.85; margin-bottom:1.25rem;">
                     <span data-ar>حلول عملية من الفكرة إلى الإطلاق، مع تركيز على الأداء وقابلية التوسع.</span>
@@ -871,7 +882,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </a>
             </section>
 
-            <section id="experience" class="card card-lg" aria-labelledby="experience-title">
+            <section id="experience" class="card card-lg reveal" aria-labelledby="experience-title">
                 <h2 id="experience-title" class="section-title"><span data-ar>المسار المهني</span><span data-en>Experience</span></h2>
                 <div class="timeline">
                     <div class="timeline-line" aria-hidden="true"></div>
@@ -914,7 +925,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </div>
             </section>
 
-            <section class="card card-lg" aria-labelledby="stack-title">
+            <section class="card card-lg reveal" aria-labelledby="stack-title">
                 <h2 id="stack-title" class="section-title"><span data-ar>التقنيات</span><span data-en>Tech Stack</span></h2>
                 <div class="tech-grid">
                     <div class="tech-item"><img alt="TypeScript" loading="lazy" width="40" height="40" src="https://www.vectorlogo.zone/logos/typescriptlang/typescriptlang-icon.svg"><p>TypeScript</p></div>
@@ -937,7 +948,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </div>
             </section>
 
-            <section class="card card-lg" aria-labelledby="strengths-title">
+            <section class="card card-lg reveal" aria-labelledby="strengths-title">
                 <h2 id="strengths-title" class="section-title"><span data-ar>نقاط القوة</span><span data-en>Core Strengths</span></h2>
                 <div class="strength-grid">
                     <div class="strength-item"><svg class="material-symbols-outlined"  viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.4 2.4 2.4 4.8-5.2"/></svg><p><span data-ar>معمارية SaaS</span><span data-en>SaaS Architecture</span></p></div>
@@ -1085,6 +1096,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     }
                 }, { passive: true });
             });
+
+            // Section reveals: one observer, unobserve after the first pass
+            var revs = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window && revs.length) {
+                var io = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (en) {
+                        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+                    });
+                }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+                revs.forEach(function (el) { io.observe(el); });
+            } else {
+                revs.forEach(function (el) { el.classList.add('in'); });
+            }
         })();
     </script>
 </body>
