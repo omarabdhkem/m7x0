@@ -182,10 +182,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             background-attachment: fixed;
             background-repeat: no-repeat;
             overflow-x: hidden;
-            padding-top: 5rem;
+            padding-top: max(5rem, calc(var(--nav-offset) + .25rem));
         }
 
-        @media (min-width: 640px) { body { padding-top: 7rem; } }
+        @media (min-width: 640px) { body { padding-top: max(7rem, calc(var(--nav-offset) + .25rem)); } }
 
         /* Skip link */
         .skip-link {
