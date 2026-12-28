@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <script>document.documentElement.classList.add('js');</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>معاينة — Omar Abd Al-Hakim | Full Stack Developer &amp; AI Agents</title>
+    <title>معاينة — Omar Abd Al-Hakim | Full Stack Developer & AI Agents</title>
     <link rel="canonical" href="https://m7x.online/preview.html">
     <link rel="alternate" hreflang="ar" href="https://m7x.online/preview.html">
     <link rel="alternate" hreflang="en" href="https://m7x.online/preview.html">
@@ -567,6 +567,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         .strength-item .material-symbols-outlined { color: var(--secondary-glow-color); font-size: 1.125rem; }
         .strength-item p { font-size: .875rem; color: var(--text-secondary); }
 
+        /* Glass: the frosted blur from tablet width up only.
+           On phones the blur layers are dropped and the nav goes near-opaque,
+           so it keeps its colour and border without the per-frame compositing. */
+        @media (max-width: 639px) {
+            .site-nav {
+                background: rgba(13,15,27,.94);
+                backdrop-filter: none; -webkit-backdrop-filter: none;
+            }
+            .hero-content::before {
+                filter: none;
+                background: radial-gradient(circle closest-side, rgba(139,92,246,.18), rgba(139,92,246,0) 72%);
+            }
+        }
+
         /* Motion: section reveals, transform and opacity only */
         html.js .reveal { opacity: 0; transform: translateY(14px); }
         html.js .reveal.in {
@@ -686,8 +700,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         <p class="stat-label"><span data-ar>سنوات خبرة</span><span data-en>Years Exp.</span></p>
                     </div>
                     <div class="stat-box">
-                        <p class="stat-num text-gradient">+4</p>
-                        <p class="stat-label"><span data-ar>مشاريع منشورة</span><span data-en>Shipped Projects</span></p>
+                        <p class="stat-num text-gradient">8</p>
+                        <p class="stat-label"><span data-ar>مشاريع معروضة</span><span data-en>Projects Shown</span></p>
                     </div>
                     <div class="stat-box">
                         <p class="stat-num text-gradient" style="font-size:1rem;">Remote</p>
@@ -811,6 +825,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         <p data-ar>بطاقات تعليمية تُولَّد من ملف PDF أو صورة عبر Gemini، مع محادثة داخل التطبيق. React وExpress وDrizzle على SQLite.</p>
                         <p data-en>Flashcards generated from a PDF or an image with Gemini, plus an in-app chat. React, Express and Drizzle on SQLite.</p>
                         <a class="project-link" href="https://github.com/omarabdhkem/FlashCardAI" target="_blank" rel="noopener">github.com/omarabdhkem/FlashCardAI</a>
+                    </div>
+                    <div class="project-item">
+                        <h3>E-Commerce Store</h3>
+                        <p data-ar>متجر إلكتروني كامل: كتالوج منتجات، سلة، دفع، ولوحة تحكم إدارية. React وNode.js وPostgreSQL مع إدارة الجلسات عبر Redis.</p>
+                        <p data-en>Full product catalog with cart, checkout and an admin dashboard. React, Node.js and PostgreSQL with Redis session management.</p>
+                    </div>
+                    <div class="project-item">
+                        <h3>M7x Dev Platform</h3>
+                        <p data-ar>منصة مطورين متعددة المزايا: نظام مدونة، إدارة مستخدمين، ومحتوى ديناميكي على نطاق واسع.</p>
+                        <p data-en>Multi-feature developer platform with a blog system, user management and dynamic content at scale.</p>
                     </div>
                     <div class="project-item">
                         <div class="project-badge">
